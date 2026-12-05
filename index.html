@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Big Bite Bakers | Customised Cakes & Pastries in Sakchi, Jamshedpur</title>
+<meta name="description" content="Big Bite Bakers in Sakchi, Jamshedpur. Customised cakes, bento cakes, pastries, cheesecakes, hampers and combos. Open daily 7 AM to 10 PM.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Nunito+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --brown:#2e1a14; --red:#b3202f; --red2:#8f1824; --butter:#f4c04e; --pink:#fff1ef;
+  --ink:#241613; --muted:#6c5b56; --line:#f0d9d5; --white:#fff;
+  --serif:'Young Serif',Georgia,serif; --sans:'Nunito Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--sans);color:var(--ink);background:var(--white);line-height:1.6;font-size:17px;padding-bottom:78px}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--butter);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.15}
+h2{font-size:clamp(30px,5vw,44px);color:var(--brown);margin-bottom:8px}
+section{padding:64px 0}
+.lead{color:var(--muted);max-width:58ch}
+[hidden]{display:none!important}
+
+header{position:sticky;top:0;z-index:20;background:var(--red);color:#fff}
+.bar{display:flex;align-items:center;justify-content:space-between;height:62px;gap:12px}
+.brand{font-family:var(--serif);font-size:23px;line-height:1.1}
+.brand small{display:block;font-family:var(--sans);font-size:12.5px;color:#ffd9d4}
+.bar nav{display:flex;gap:22px;font-size:15px;font-weight:600}
+.bar nav a:hover{color:var(--butter)}
+@media(max-width:700px){.bar nav{display:none}}
+
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:700;font-size:16px;border:2px solid transparent}
+.btn-red{background:var(--red);color:#fff}.btn-red:hover{background:var(--red2)}
+.btn-butter{background:var(--butter);color:var(--brown)}.btn-butter:hover{background:#f8cd6e}
+.btn-out{border-color:rgba(255,255,255,.6);color:#fff}.btn-out:hover{background:rgba(255,255,255,.12)}
+.btn-out.dark{border-color:var(--brown);color:var(--brown)}.btn-out.dark:hover{background:var(--pink)}
+.btn-sm{padding:9px 18px;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+.hero{background:var(--brown);color:#fff;padding:56px 0 60px}
+.hero h1{font-size:clamp(40px,7.2vw,76px);max-width:15ch}
+.hero h1 span{color:var(--butter)}
+.hero p{margin:16px 0 26px;max-width:52ch;color:#ecd9d3;font-size:18px}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:38px}
+.fact{border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:14px 16px}
+.fact b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;color:var(--butter)}
+.fact span{font-size:14.5px;color:#e5cfc8}
+.badge{display:inline-block;padding:2px 12px;border-radius:999px;font-size:14px;font-weight:700;background:#eee;color:#333}
+.badge.open{background:#dff3e4;color:#1d6b35}.badge.closed{background:#fbe1e1;color:#9a2a2a}
+
+.menu{background:var(--pink)}
+.tools{position:sticky;top:62px;z-index:10;background:var(--pink);padding:12px 0 10px;margin-top:14px;border-bottom:1px solid var(--line)}
+.search{width:100%;padding:12px 16px;border:1.5px solid var(--line);border-radius:12px;font:inherit;background:#fff}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:thin}
+.chip{flex:none;padding:7px 16px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--brown);font-weight:600;font-size:15px;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.count{color:var(--muted);font-size:15px;margin:14px 0 0}
+.group h3{font-size:28px;color:var(--red);margin:32px 0 2px}
+.group .sub{color:var(--muted);font-size:15px;margin-bottom:12px}
+.items{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.item{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.item h4{font-size:17px;font-weight:700;display:flex;gap:8px;align-items:flex-start;line-height:1.35}
+.item p{grid-column:1/-1;color:var(--muted);font-size:14.5px;line-height:1.5}
+.price{font-weight:700;color:var(--brown);background:#fff0c9;padding:4px 12px;border-radius:999px;height:fit-content;white-space:nowrap}
+.dot{flex:none;width:16px;height:16px;border:2px solid #1e8a3c;color:#1e8a3c;border-radius:3px;margin-top:4px;position:relative}
+.dot::after{content:"";position:absolute;inset:2px;border-radius:50%;background:currentColor}
+.none{background:#fff;border:1px dashed var(--red);border-radius:14px;padding:26px;text-align:center;margin-top:20px}
+.none button{margin-top:10px}
+
+.order .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-top:26px}
+.oc{border:1px solid var(--line);border-radius:18px;padding:24px;background:#fff}
+.oc.hl{background:var(--brown);color:#fff;border:0}
+.oc h3{font-size:25px;margin-bottom:6px;color:var(--brown)}
+.oc.hl h3{color:var(--butter)}
+.oc p{color:var(--muted);margin-bottom:16px}
+.oc.hl p{color:#ecd9d3}
+
+.visit{background:var(--pink)}
+.visit .wrap{display:grid;grid-template-columns:1fr 1fr;gap:34px}
+.hours{width:100%;border-collapse:collapse;margin:14px 0;background:#fff;border-radius:12px;overflow:hidden}
+.hours td{padding:10px 14px;border-bottom:1px solid var(--line)}
+.hours td:last-child{text-align:right}
+.hours tr.today{background:#ffe3a3;font-weight:700;color:var(--brown)}
+.addr p{margin:10px 0}
+iframe{width:100%;height:280px;border:0;border-radius:14px;margin-top:14px;background:#ddd}
+@media(max-width:760px){.visit .wrap{grid-template-columns:1fr}}
+
+footer{background:#1c0e0a;color:#cdb7b0;padding:28px 0;text-align:center;font-size:15px}
+footer b{display:block;color:#fff;font-family:var(--serif);font-weight:400;font-size:21px;margin-bottom:4px}
+
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--brown);padding:10px 12px;display:flex;gap:8px;justify-content:center;box-shadow:0 -4px 16px rgba(0,0,0,.2)}
+.dock a{flex:1;max-width:220px;text-align:center;padding:12px 8px;border-radius:10px;font-weight:700;font-size:15px;background:#4a2f27;color:#fff}
+.dock a.main{background:var(--red)}
+.dock a.gold{background:var(--butter);color:var(--brown)}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap bar">
+    <a href="#top" class="brand">Big Bite Bakers<small>Sakchi, Jamshedpur</small></a>
+    <nav><a href="#menu">Menu</a><a href="#order">Order</a><a href="#visit">Visit</a></nav>
+    <a class="btn btn-butter btn-sm" data-call>Call</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <h1>Customised cakes and <span>fresh pastries</span>.</h1>
+    <p>A long-standing bakery in Sakchi. Pick a cake from our menu or tell us the design you have in mind, and we will make it for your day.</p>
+    <div class="cta">
+      <a class="btn btn-butter" href="#menu">See the menu</a>
+      <a class="btn btn-out" data-wa="Hello Big Bite Bakers, I want to order a customised cake." target="_blank" rel="noopener">Order a custom cake</a>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>7 AM – 10 PM</b><span>Open every day · <span id="status" class="badge">Checking…</span></span></div>
+      <div class="fact"><b>From ₹29</b><span>Pastries and rum balls</span></div>
+      <div class="fact"><b>From ₹241</b><span>Cakes, including bento cakes</span></div>
+      <div class="fact"><b>4.1 on Google</b><span>906 reviews</span></div>
+    </div>
+  </div>
+</div>
+
+<section class="menu" id="menu">
+  <div class="wrap">
+    <h2>Our menu</h2>
+    <p class="lead">Cakes, pastries, desserts and hampers. Every item listed here is vegetarian. Prices are as listed at the shop; for other weights or a custom design, message us.</p>
+    <div class="tools">
+      <input class="search" id="q" type="search" placeholder="Search a cake or pastry, like pineapple or rasmalai" aria-label="Search the menu">
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="count" id="count" aria-live="polite"></div>
+    <div id="list"></div>
+  </div>
+</section>
+
+<section class="order" id="order">
+  <div class="wrap">
+    <h2>Order your way</h2>
+    <p class="lead">Order on an app for delivery, or message us directly for customised cakes.</p>
+    <div class="cards">
+      <div class="oc hl">
+        <h3>Customised cakes</h3>
+        <p>Tell us the flavour, weight, design and the date you need it.</p>
+        <div class="cta">
+          <a class="btn btn-butter" data-wa="Hello Big Bite Bakers, I want to order a customised cake." target="_blank" rel="noopener">Message on WhatsApp</a>
+          <a class="btn btn-out" data-call>Call <span data-phone></span></a>
+        </div>
+      </div>
+      <div class="oc">
+        <h3>Order online</h3>
+        <p>Get cakes and pastries delivered to your door.</p>
+        <div class="cta">
+          <a class="btn btn-red" id="zomato" target="_blank" rel="noopener" hidden>Order on Zomato</a>
+          <a class="btn btn-butter" id="swiggy" target="_blank" rel="noopener" hidden>Order on Swiggy</a>
+          <span id="nodel" class="lead" hidden>Delivery links coming soon. Please call or message us to order.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="addr">
+      <h2>Visit us</h2>
+      <p><strong>Big Bite Bakers</strong><br>Ground floor, near Basant Talkies Lane, SNP Area,<br>Ambagan, Sakchi, Jamshedpur, Jharkhand 831001</p>
+      <p>Phone: <a data-call style="font-weight:700;color:var(--red)"><span data-phone></span></a></p>
+      <div class="cta" style="margin-top:14px">
+        <a class="btn btn-red" id="dir" target="_blank" rel="noopener">Get directions</a>
+        <a class="btn btn-out dark" data-wa="Hello Big Bite Bakers, I have a question." target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+      <iframe id="map" title="Map to Big Bite Bakers" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+    <div>
+      <h2>Opening hours</h2>
+      <table class="hours" id="hours">
+        <tr data-d="6"><td>Saturday</td><td>7 AM – 10 PM</td></tr>
+        <tr data-d="0"><td>Sunday</td><td>7 AM – 10 PM</td></tr>
+        <tr data-d="1"><td>Monday</td><td>7 AM – 10 PM</td></tr>
+        <tr data-d="2"><td>Tuesday</td><td>7 AM – 10 PM</td></tr>
+        <tr data-d="3"><td>Wednesday</td><td>7 AM – 10 PM</td></tr>
+        <tr data-d="4"><td>Thursday</td><td>7 AM – 10 PM</td></tr>
+        <tr data-d="5"><td>Friday</td><td>7 AM – 10 PM</td></tr>
+      </table>
+      <p class="lead">Open every day, early morning to late evening.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><b>Big Bite Bakers</b>Sakchi, Jamshedpur · Open daily 7 AM – 10 PM<br>© <span id="yr"></span> Big Bite Bakers. All rights reserved.</div>
+</footer>
+
+<div class="dock">
+  <a data-call>Call</a>
+  <a class="main" href="#order">Order online</a>
+  <a class="gold" data-wa="Hello Big Bite Bakers, I want to order a customised cake." target="_blank" rel="noopener">Custom cake</a>
+</div>
+
+<script>
+/* ---- Edit these details for each shop ---- */
+var CFG = {
+  phone: '918670378133',          // number with country code, no + or spaces
+  phoneShow: '086703 78133',
+  zomato: '',                     // paste the Zomato shop link here
+  swiggy: '',                     // paste the Swiggy shop link here
+  mapQuery: 'Big Bite Bakers Basant Talkies Lane SNP Area Ambagan Sakchi Jamshedpur',
+  openH: 7, closeH: 22            // opening and closing time (24-hour)
+};
+
+/* ---- Menu: each section is its own group. Item = [name, price, description] ---- */
+var MENU = [
+ {id:'fresh', title:'Fresh cream cakes', sub:'Classic flavours, layered with fresh cream.', items:[
+  ['Butterscotch Cream Cake',362,'Butterscotch cream layers topped with crunchy bits.'],
+  ['Choco Chips Cream Cake',362,'Soft cream cake filled with chocolate chips.'],
+  ['Vanilla Cream Cake',333,'Light, fluffy vanilla cake with smooth cream.'],
+  ['Pineapple Cream Cake',333,'Cream cake with a sweet, slightly tangy pineapple flavour.'],
+  ['Strawberry Cream Cake',333,'Soft cake layered with strawberry cream.'],
+  ['Blueberry Cream Cake',333,'Soft cake layered with blueberry cream.'],
+  ['Black Forest Cream Cake',321,'Chocolate cake with cream and cherries.'],
+  ['Truffle Chocolate Cream Cake',454,'Chocolate truffle cake layered with smooth cream.'],
+  ['White Forest Cream Cake',454,'Light vanilla cake with cream and chocolate flakes.'],
+  ['Red Velvet Cake',362,'Red velvet cake layered with cream.'],
+  ['Blueberry Cake',333,'Soft cake with a fruity blueberry flavour.'],
+  ['Black Currant Cake',333,'Cake layered with a tangy-sweet black currant flavour.'],
+  ['Choco Vanilla Cake',333,'Chocolate and vanilla layers.'],
+  ['Black Forest Premium',336,'A richer take on the classic, with cream and cherries.']
+ ]},
+ {id:'special', title:'Special cakes', sub:'Cakes inspired by Indian sweets.', items:[
+  ['Rasmalai Cake',439,'Rasmalai-flavoured cake, rich and creamy.'],
+  ['Kesar Pista Cake',483,'Saffron and pistachio flavours.'],
+  ['Rabdi Cake',483,'Creamy cake inspired by rabdi.'],
+  ['Kaju Katli Cake',483,'Cashew flavours inspired by kaju katli.'],
+  ['Hazelnut Cake (500 G)',605,'Nutty hazelnut cake with a soft texture.']
+ ]},
+ {id:'bento', title:'Bento cakes', sub:'Small 150 g cakes, just right for one.', items:[
+  ['Pineapple Bento Cake (150 G)',241,''],['Strawberry Bento Cake (150 G)',241,''],
+  ['Blackcurrant Bento Cake (150 G)',241,''],['Butterscotch Bento Cake (150 G)',241,''],
+  ['Vanilla Bento Cake (150 G)',241,''],['Chocolate Bento Cake (150 G)',266,''],
+  ['Red Velvet Bento Cake (150 G)',241,''],['Rasmalai Bento Cake (150 G)',241,'']
+ ]},
+ {id:'heart', title:'Heart shaped cakes', sub:'Made for gifting and special moments.', items:[
+  ['Heart Shaped Pineapple Cream Cake',333,''],['Heart Shaped Butterscotch Cream Cake',333,''],
+  ['Heart Shaped Strawberry Cream Cake',333,''],['Heart Shaped Red Velvet Cream Cake',362,'']
+ ]},
+ {id:'occasion', title:'Special occasion cakes', sub:'1 kg themed cakes. Design and colours may vary from the pictures.', items:[
+  ['Anniversary Cake (1 Kg)',1100,''],['Bride To Be Cake (1 Kg)',1100,''],['Doraemon Cake (1 Kg)',1100,'Fun themed cake for kids.'],
+  ['Spiderman Cake (1 Kg)',1100,'Fun themed cake for kids\' birthdays.'],['Teddy Cake (1 Kg)',1100,''],
+  ['Doll Cake (1 Kg)',1100,''],['Special Birthday Drip Cake',1100,'Stylish drip cake for birthdays.']
+ ]},
+ {id:'pastry', title:'Fresh cream pastries', sub:'Single-serve pastries.', items:[
+  ['Pineapple Cream Pastry',59,''],['Butterscotch Cream Pastry',59,''],['Black Forest Cream Pastry',59,''],
+  ['Choco Chips Cream Pastry',51,''],['Rum Ball Cream Pastry',29,''],['Strawberry Cream Pastry',59,''],
+  ['Choco Truffle Cream Pastry',67,'']
+ ]},
+ {id:'spastry', title:'Special pastries', sub:'Pastries with Indian mithai flavours.', items:[
+  ['Rasmalai Pastry',81,''],['Kesar Pista Pastry',81,''],['Rabdi Pastry',81,''],['Kaju Katli Pastry',81,'']
+ ]},
+ {id:'donut', title:'Donut and brownie', sub:'', items:[
+  ['Donut (1 Piece)',52,'Soft, fluffy donut.'],['Brownie (1 Piece)',52,'Rich, fudgy chocolate brownie.'],
+  ['Choco Lava (1 Piece)',127,'Warm chocolate lava cake with a molten centre.']
+ ]},
+ {id:'mousse', title:'Mousse', sub:'', items:[
+  ['Chocolate Mousse',69,'Smooth, airy and rich in cocoa.'],['Pineapple Mousse',69,'Light, fluffy and fruity.'],['Mix Fruit Mousse',69,'Creamy mousse with mixed fruit flavours.']
+ ]},
+ {id:'cheese', title:'Cheesecake', sub:'', items:[
+  ['Lotus Biscoff Cheesecake',152,'Creamy cheesecake with a caramel biscoff taste.'],
+  ['Blueberry Cheesecake',152,'Creamy with a slightly tangy blueberry sweetness.'],
+  ['Mango Cheesecake',152,'Smooth and creamy with tropical mango.']
+ ]},
+ {id:'hamper', title:'Gift boxes and hampers', sub:'Ready to gift.', items:[
+  ['Sweet Bite Hamper',599,'Brownie (3), doughnut (3) and choco lava cake (3).'],
+  ['Assorted Mini Brownie Gift Hamper (6 Pieces)',599,'Mini brownie bites in assorted flavours.'],
+  ['Special Cookies With Brownie Hamper',699,'5 brownies with 250 gm coconut cookies.'],
+  ['Brownie Box Hamper (4 Pieces)',349,'A special box of 4 brownies.'],
+  ['Special Gift Hamper',649,'Brownie (3), doughnut (2), choco lava cake (3) and rum ball (4).']
+ ]},
+ {id:'combo', title:'Combos', sub:'Cakes and pastries paired with mini rum balls.', items:[
+  ['Rum Ball (Mini, 10 Pieces)',159,'Soft, rich, chocolatey mini rum balls.'],
+  ['Choco Chips Cream Pastry (5 Pieces) With Mini Rum Ball (5 Pieces)',316,''],
+  ['Pineapple Cream Pastry (5 Pieces) With Mini Rum Ball (5 Pieces)',353,''],
+  ['Pineapple Cream Cake (450 Grams) + 5 Small Rum Balls',411,''],
+  ['Choco Chips Cake (450 Grams) With Small Rum Balls (5 Pieces)',454,'']
+ ]}
+];
+
+(function(){
+  var $ = function(s){return document.querySelector(s)};
+  var $$ = function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+
+  $$('[data-call]').forEach(function(a){a.href = 'tel:+' + CFG.phone});
+  $$('[data-phone]').forEach(function(s){s.textContent = CFG.phoneShow});
+  $$('[data-wa]').forEach(function(a){a.href = 'https://wa.me/' + CFG.phone + '?text=' + encodeURIComponent(a.getAttribute('data-wa'))});
+  var q = encodeURIComponent(CFG.mapQuery);
+  $('#dir').href = 'https://www.google.com/maps/search/?api=1&query=' + q;
+  $('#map').src = 'https://maps.google.com/maps?q=' + q + '&output=embed';
+  if (CFG.zomato) { var z = $('#zomato'); z.href = CFG.zomato; z.hidden = false; }
+  if (CFG.swiggy) { var s = $('#swiggy'); s.href = CFG.swiggy; s.hidden = false; }
+  if (!CFG.zomato && !CFG.swiggy) $('#nodel').hidden = false;
+
+  var now = new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Kolkata'}));
+  var h = now.getHours() + now.getMinutes()/60, d = now.getDay();
+  $$('#hours tr').forEach(function(r){ if (+r.getAttribute('data-d') === d) r.className = 'today'; });
+  var open = h >= CFG.openH && h < CFG.closeH, st = $('#status');
+  st.textContent = open ? 'Open now' : 'Closed now';
+  st.className = 'badge ' + (open ? 'open' : 'closed');
+  $('#yr').textContent = new Date().getFullYear();
+
+  var cat = 'all', term = '';
+  var rupee = function(n){ return '₹' + n.toLocaleString('en-IN'); };
+  var esc = function(t){ return String(t).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]}); };
+
+  // section chips come from MENU, so a new section needs no extra code
+  var chipHtml = '<button class="chip" data-c="all" aria-pressed="true">All</button>';
+  MENU.forEach(function(g){ chipHtml += '<button class="chip" data-c="' + g.id + '" aria-pressed="false">' + esc(g.title.replace(/^./, function(c){return c.toUpperCase()})) + '</button>'; });
+  $('#chips').innerHTML = chipHtml;
+
+  function render(){
+    var out = '', total = 0;
+    MENU.forEach(function(g){
+      if (cat !== 'all' && cat !== g.id) return;
+      var rows = g.items.filter(function(i){
+        return !term || (i[0] + ' ' + i[2] + ' ' + g.title).toLowerCase().indexOf(term) > -1;
+      });
+      if (!rows.length) return;
+      total += rows.length;
+      out += '<div class="group"><h3>' + esc(g.title) + '</h3>' + (g.sub ? '<p class="sub">' + esc(g.sub) + '</p>' : '') + '<div class="items">';
+      rows.forEach(function(i){
+        out += '<div class="item"><h4><span class="dot" role="img" aria-label="Vegetarian"></span><span>' + esc(i[0]) + '</span></h4><span class="price">' + rupee(i[1]) + '</span>' + (i[2] ? '<p>' + esc(i[2]) + '</p>' : '') + '</div>';
+      });
+      out += '</div></div>';
+    });
+    if (!total) out = '<div class="none"><strong>No items match your search.</strong><br>Try a shorter word, or clear the filters.<br><button class="btn btn-red btn-sm" id="clr">Clear filters</button></div>';
+    $('#list').innerHTML = out;
+    $('#count').textContent = total ? total + ' items' : '';
+    var c = $('#clr'); if (c) c.onclick = reset;
+  }
+  function setChip(id){
+    cat = id;
+    $$('#chips .chip').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-c') === id); });
+  }
+  function reset(){ term = ''; $('#q').value = ''; setChip('all'); render(); }
+  $$('#chips .chip').forEach(function(b){ b.onclick = function(){ setChip(b.getAttribute('data-c')); render(); }; });
+  $('#q').oninput = function(){ term = this.value.trim().toLowerCase(); render(); };
+  render();
+})();
+</script>
+</body>
+</html>
